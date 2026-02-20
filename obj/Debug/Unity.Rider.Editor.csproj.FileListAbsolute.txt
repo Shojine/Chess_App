@@ -1,2 +1,0 @@
-C:\Users\ttatar\Documents\GitHub\Chess_App\obj\Debug\Unity.Rider.Editor.csproj.AssemblyReference.cache
-C:\Users\ttatar\Documents\GitHub\Chess_App\obj\Debug\Unity.Rider.Editor.csproj.CoreCompileInputs.cache

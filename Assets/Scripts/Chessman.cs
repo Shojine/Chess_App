@@ -22,6 +22,12 @@ public class Chessman : MonoBehaviour
 
     public void Activate()
     {
+
+        var sr = gameObject.GetComponent<SpriteRenderer>();
+        if(sr == null )
+        {
+            return;
+        }
         //Get the game controller
         controller = GameObject.FindGameObjectWithTag("GameController");
 

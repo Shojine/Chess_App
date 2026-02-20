@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Tests")]
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Tests.PlayMode")]
 
 public class Game : MonoBehaviour
 {
@@ -40,8 +40,10 @@ public class Game : MonoBehaviour
         cm.name = name; //This is a built in variable that Unity has, so we did not have to declare it before
         cm.SetXBoard(x);
         cm.SetYBoard(y);
-        cm.Activate(); //It has everything set up so it can now Activate()
-        return obj;
+        cm.Activate();
+        //It has everything set up so it can now Activate()
+
+            return obj;
     }
 
     public void SetPosition(GameObject obj)
@@ -114,9 +116,12 @@ public class Game : MonoBehaviour
 
     public void RegularChess()
     {
-        for(int i = 0; i < Buttons.Length;i++)
+        if(Buttons != null)
         {
-            Buttons[i].SetActive(false);
+            for(int i = 0; i < Buttons.Length;i++)
+            {
+                Buttons[i].SetActive(false);
+            }
         }
         playerWhite = new GameObject[] { Create("white_rook", 0, 0), Create("white_knight", 1, 0),
             Create("white_bishop", 2, 0), Create("white_queen", 3, 0), Create("white_king", 4, 0),
@@ -148,9 +153,12 @@ public class Game : MonoBehaviour
     
     public void Chess960()
     {
-        for (int i = 0; i < Buttons.Length; i++)
+        if (Buttons != null)
         {
-            Buttons[i].SetActive(false);
+            for (int i = 0; i < Buttons.Length; i++)
+            {
+                Buttons[i].SetActive(false);
+            }
         }
 
         List<int> whiteNumbers = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7 };
