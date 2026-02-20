@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("Tests")]
 
 public class Game : MonoBehaviour
 {
@@ -16,8 +17,8 @@ public class Game : MonoBehaviour
     //Also separate arrays for the players in order to easily keep track of them all
     //Keep in mind that the same objects are going to be in "positions" and "playerBlack"/"playerWhite"
     private GameObject[,] positions = new GameObject[8, 8];
-    private GameObject[] playerBlack = new GameObject[16];
-    private GameObject[] playerWhite = new GameObject[16];
+    internal GameObject[] playerBlack = new GameObject[16];
+    internal GameObject[] playerWhite = new GameObject[16];
 
     //current turn
     private string currentPlayer = "white";
@@ -138,7 +139,7 @@ public class Game : MonoBehaviour
         }
     }
 
-    private int GenerateRandom(List<int> availableNumbers)
+    internal int GenerateRandom(List<int> availableNumbers)
     {
         int randomNum = availableNumbers[UnityEngine.Random.Range(0, availableNumbers.Count)];
         availableNumbers.Remove(randomNum);
